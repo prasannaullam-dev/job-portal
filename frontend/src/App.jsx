@@ -20,7 +20,7 @@ const [favorites, setFavorites] = useState([])
 const [showFav, setShowFav] = useState(false)
 
   useEffect(() => {
-    fetch('http://127.0.0.1:5000/jobs')
+    fetch('https://job-portal-backend-9vh4.onrender.com/jobs')
       .then((res) => res.json())
       .then((data) => setJobs(data))
   }, [])
@@ -36,7 +36,7 @@ const [showFav, setShowFav] = useState(false)
   const addJob = (e) => {
     e.preventDefault()
     if (editingId) {
-      fetch(`http://127.0.0.1:5000/jobs/${editingId}`, {
+      fetch(`https://job-portal-backend-9vh4.onrender.com/jobs/${editingId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title, company, location, salary })
@@ -45,7 +45,7 @@ const [showFav, setShowFav] = useState(false)
         clearForm()
       })
     } else {
-      fetch('http://127.0.0.1:5000/jobs', {
+      fetch('https://job-portal-backend-9vh4.onrender.com/jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title, company, location, salary })
@@ -68,7 +68,7 @@ const [showFav, setShowFav] = useState(false)
   }
 
   const deleteJob = (id) => {
-    fetch(`http://127.0.0.1:5000/jobs/${id}`, { method: 'DELETE' })
+    fetch(`https://job-portal-backend-9vh4.onrender.com/jobs/${id}`, { method: 'DELETE' })
       .then(() => setJobs(jobs.filter((job) => job.id !== id)))
   }
 
