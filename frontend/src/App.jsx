@@ -18,6 +18,8 @@ const [username, setUsername] = useState('')
 const [password, setPassword] = useState('')
 const [favorites, setFavorites] = useState([])
 const [showFav, setShowFav] = useState(false)
+const [showProfile, setShowProfile] = useState(false)
+const [profile, setProfile] = useState(() => JSON.parse(localStorage.getItem('profile')) || {skills:'', location:'', phone:''})
 
   useEffect(() => {
     fetch('https://job-portal-backend-9vh4.onrender.com/jobs')
@@ -121,8 +123,19 @@ const [showFav, setShowFav] = useState(false)
       
       </button>
       <p className="subtitle">Welcome, {user}! 👋</p>
+      <button className="dark-btn" onClick={() => setShowProfile(!showProfile)}>Profile</button>
 <button className="dark-btn" onClick={() => setUser(null)}>Logout</button>
 
+     {showProfile && (
+<div className="form-box">
+<h3>My Profile</h3>
+<p>Name: {user}</p>
+<input placeholder="Skills" value={profile.skills} onChange={(e) => setProfile({...profile, skills: e.target.value})} />
+<input placeholder="Location" value={profile.location} onChange={(e) => setProfile({...profile, location: e.target.value})} />
+<input placeholder="Phone" value={profile.phone} onChange={(e) => setProfile({...profile, phone: e.target.value})} />
+<button onClick={() => {localStorage.setItem('profile', JSON.stringify(profile)); alert('Profile Saved!')}}>Save Profile</button>
+</div>
+)}
       <div className="stats-box">
         <div><h3>{jobs.length}</h3><p>Total Jobs</p></div>
         <div><h3>{new Set(jobs.map((j) => j.company)).size}</h3><p>Companies</p></div>
